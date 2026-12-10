@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator | CodSoft Task 3</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #0f172a;
+        }
+        .calculator {
+            background: #1e293b;
+            padding: 20px;
+            border-radius: 16px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            width: 340px;
+        }
+        .display {
+            width: 100%;
+            height: 80px;
+            background: #0f172a;
+            color: #f8fafc;
+            border: none;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            padding: 15px;
+            text-align: right;
+            font-size: 2.2rem;
+            overflow-x: auto;
+        }
+        .buttons-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+        button {
+            padding: 20px;
+            font-size: 1.25rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            background: #334155;
+            color: #f8fafc;
+            transition: background 0.15s, transform 0.1s;
+        }
+        button:hover {
+            background: #475569;
+        }
+        button:active {
+            transform: scale(0.95);
+        }
+        .operator {
+            background: #0284c7;
+            color: #fff;
+        }
+        .operator:hover {
+            background: #0369a1;
+        }
+        .clear {
+            background: #dc2626;
+            grid-column: span 2;
+        }
+        .clear:hover {
+            background: #b91c1c;
+        }
+        .delete {
+            background: #d97706;
+        }
+        .delete:hover {
+            background: #b45309;
+        }
+        .equals {
+            background: #16a34a;
+            grid-column: span 2;
+        }
+        .equals:hover {
+            background: #15803d;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="calculator">
+        <input type="text" class="display" id="display" value="0" readonly>
+        <div class="buttons-grid">
+            <button class="clear" data-action="clear">AC</button>
+            <button class="delete" data-action="delete">DEL</button>
+            <button class="operator" data-operator="/">÷</button>
+
+            <button data-number="7">7</button>
+            <button data-number="8">8</button>
+            <button data-number="9">9</button>
+            <button class="operator" data-operator="*">×</button>
+
+            <button data-number="4">4</button>
+            <button data-number="5">5</button>
+            <button data-number="6">6</button>
+            <button class="operator" data-operator="-">−</button>
+
+            <button data-number="1">1</button>
+            <button data-number="2">2</button>
+            <button data-number="3">3</button>
+            <button class="operator" data-operator="+">+</button>
+
+            <button data-number="0">0</button>
+            <button data-number=".">.</button>
+            <button class="equals" data-action="calculate">=</button>
+        </div>
+    </div>
+
+    <script>
+        const display = document.getElementById('display');
+        const buttons = document.querySelectorAll('button');
+
+        let currentInput = '0';
+        let previousInput = '';
+        let operator = null;
+        let shouldResetScreen = false;
+
+        // Loop through all buttons and attach event listeners
+        for (let i = 0; i < buttons.length; i++) {
+            buttons[i].addEventListener('click', function () {
+                const number = this.getAttribute('data-number');
+                const op = this.getAttribute('data-operator');
+                const action = this.getAttribute('data-action');
+
+                if (number !== null) {
+                    appendNumber(number);
+                } else if (op !== null) {
+                    chooseOperator(op);
+                } else if (action === 'clear') {
+                    clearDisplay();
+                } else if (action === 'delete') {
+                    deleteLast();
+                } else if (action === 'calculate') {
+                    computeResult();
+                }
+            });
+        }
+
+        function appendNumber(number) {
+            if (currentInput === '0' || shouldResetScreen) {
+                if (number === '.') {
+                    currentInput = '0.';
+                } else {
+                    currentInput = number;
+                }
+                shouldResetScreen = false;
+            } else {
+                if (number === '.' && currentInput.includes('.')) return;
+                currentInput += number;
+            }
+            updateDisplay();
+        }
+
+        function chooseOperator(op) {
+            if (operator !== null && !shouldResetScreen) {
+                computeResult();
+            }
+            previousInput = currentInput;
+            operator = op;
+            shouldResetScreen = true;
+        }
+
+        function computeResult() {
+            if (operator === null || shouldResetScreen) return;
+
+            const prev = parseFloat(previousInput);
+            const current = parseFloat(currentInput);
+            let result = 0;
+
+            if (isNaN(prev) || isNaN(current)) return;
+
+            if (operator === '+') {
+                result = prev + current;
+            } else if (operator === '-') {
+                result = prev - current;
+            } else if (operator === '*') {
+                result = prev * current;
+            } else if (operator === '/') {
+                if (current === 0) {
+                    currentInput = 'Error';
+                    operator = null;
+                    shouldResetScreen = true;
+                    updateDisplay();
+                    return;
+                }
+                result = prev / current;
+            }
+
+            // Round to prevent floating point overflow
+            currentInput = Math.round(result * 100000000) / 100000000 + '';
+            operator = null;
+            shouldResetScreen = true;
+            updateDisplay();
+        }
+
+        function clearDisplay() {
+            currentInput = '0';
+            previousInput = '';
+            operator = null;
+            shouldResetScreen = false;
+            updateDisplay();
+        }
+
+        function deleteLast() {
+            if (shouldResetScreen || currentInput === 'Error') {
+                clearDisplay();
+                return;
+            }
+            if (currentInput.length === 1) {
+                currentInput = '0';
+            } else {
+                currentInput = currentInput.slice(0, -1);
+            }
+            updateDisplay();
+        }
+
+        function updateDisplay() {
+            display.value = currentInput;
+        }
+    </script>
+</body>
+</html>

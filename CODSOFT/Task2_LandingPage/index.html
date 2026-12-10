@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexusCloud | Modern Cloud Solutions</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            color: #1e293b;
+            line-height: 1.6;
+        }
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 8%;
+            background: #ffffff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #4f46e5;
+        }
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #334155;
+            font-weight: 500;
+        }
+        .nav-links a:hover {
+            color: #4f46e5;
+        }
+        .cta-small {
+            background: #4f46e5;
+            color: #fff !important;
+            padding: 8px 18px;
+            border-radius: 6px;
+        }
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%);
+            color: #fff;
+            padding: 6rem 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        .hero-text {
+            max-width: 550px;
+        }
+        .hero-text h1 {
+            font-size: 3rem;
+            line-height: 1.2;
+            margin-bottom: 1.2rem;
+        }
+        .hero-text p {
+            font-size: 1.15rem;
+            margin-bottom: 2rem;
+            color: #e0e7ff;
+        }
+        .btn-primary {
+            background: #ffffff;
+            color: #4f46e5;
+            padding: 14px 28px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-block;
+            transition: transform 0.2s;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+        }
+        .hero-box {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 2.5rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.3);
+            max-width: 400px;
+            width: 100%;
+        }
+        /* Features Columns */
+        .features {
+            padding: 5rem 8%;
+            background: #f8fafc;
+            text-align: center;
+        }
+        .section-title {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+        .section-subtitle {
+            color: #64748b;
+            margin-bottom: 3rem;
+        }
+        .columns {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+        }
+        .card {
+            background: #fff;
+            padding: 2.2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+            text-align: left;
+            border-top: 4px solid #4f46e5;
+        }
+        .card h3 {
+            margin-bottom: 0.8rem;
+            font-size: 1.3rem;
+        }
+        .card p {
+            color: #475569;
+        }
+        /* About Split Section */
+        .split-section {
+            padding: 5rem 8%;
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            flex-wrap: wrap;
+        }
+        .split-col {
+            flex: 1;
+            min-width: 280px;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+        .stat-box {
+            background: #eef2ff;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .stat-box h4 {
+            font-size: 2rem;
+            color: #4f46e5;
+        }
+        /* Footer */
+        footer {
+            background: #0f172a;
+            color: #94a3b8;
+            padding: 3rem 8% 1.5rem;
+        }
+        .footer-cols {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        .footer-cols h4 {
+            color: #fff;
+            margin-bottom: 1rem;
+        }
+        .footer-cols ul {
+            list-style: none;
+        }
+        .footer-cols li {
+            margin-bottom: 0.5rem;
+        }
+        .footer-bottom {
+            border-top: 1px solid #1e293b;
+            padding-top: 1.5rem;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">NexusCloud</div>
+        <ul class="nav-links">
+            <li><a href="#features">Features</a></li>
+            <li><a href="#about">Why Us</a></li>
+            <li><a href="#contact" class="cta-small">Get Started</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-text">
+            <h1>Deploy Smarter, Scale Faster.</h1>
+            <p>Build, host, and manage your web applications with zero configuration overhead. Designed for modern developers and agile teams.</p>
+            <a href="#features" class="btn-primary">Start Free Trial</a>
+        </div>
+        <div class="hero-box">
+            <h3>Instant Deployment</h3>
+            <p style="margin-top: 10px; font-size: 0.95rem;">Push your code to GitHub and watch your live site deploy globally in under 15 seconds with automated SSL.</p>
+        </div>
+    </section>
+
+    <section id="features" class="features">
+        <h2 class="section-title">Everything You Need to Launch</h2>
+        <p class="section-subtitle">Engineered for speed, security, and developer productivity.</p>
+        <div class="columns">
+            <div class="card">
+                <h3>Global Edge Network</h3>
+                <p>Deliver content with ultra-low latency across 120+ edge locations worldwide automatically.</p>
+            </div>
+            <div class="card">
+                <h3>Automated CI/CD</h3>
+                <p>Connect your repository once. Every commit triggers automated builds, previews, and rollbacks.</p>
+            </div>
+            <div class="card">
+                <h3>Built-in Analytics</h3>
+                <p>Monitor real-time traffic, Core Web Vitals, and API response times without third-party scripts.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="split-section">
+        <div class="split-col">
+            <h2 class="section-title">Built for Developers</h2>
+            <p style="color: #475569; margin-top: 1rem;">Stop spending hours configuring servers and load balancers. NexusCloud abstracts away infrastructure complexity so you can focus entirely on writing clean code and shipping features.</p>
+        </div>
+        <div class="split-col stats-grid">
+            <div class="stat-box">
+                <h4>99.99%</h4>
+                <p>Uptime SLA</p>
+            </div>
+            <div class="stat-box">
+                <h4>&lt;25ms</h4>
+                <p>Global Latency</p>
+            </div>
+            <div class="stat-box">
+                <h4>50K+</h4>
+                <p>Active Developers</p>
+            </div>
+            <div class="stat-box">
+                <h4>24/7</h4>
+                <p>Engineer Support</p>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="footer-cols">
+            <div>
+                <h4>NexusCloud</h4>
+                <p>Empowering developers to build the future of the web.</p>
+            </div>
+            <div>
+                <h4>Product</h4>
+                <ul>
+                    <li>Edge Hosting</li>
+                    <li>Serverless Functions</li>
+                    <li>Database Storage</li>
+                </ul>
+            </div>
+            <div>
+                <h4>Company</h4>
+                <ul>
+                    <li>About Us</li>
+                    <li>Documentation</li>
+                    <li>support@nexuscloud.dev</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 NexusCloud Inc. Created by Ashish Ranjan.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

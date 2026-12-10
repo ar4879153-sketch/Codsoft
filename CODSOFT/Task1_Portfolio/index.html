@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ashish Ranjan | Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+        }
+        /* Header Section */
+        header {
+            background: #1e293b;
+            color: #fff;
+            padding: 2rem 1rem;
+            text-align: center;
+        }
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        header p {
+            font-size: 1.1rem;
+            color: #94a3b8;
+        }
+        nav {
+            margin-top: 1.5rem;
+        }
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: #38bdf8;
+        }
+        /* Container */
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+        section {
+            background: #fff;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        h2 {
+            color: #1e293b;
+            border-bottom: 2px solid #38bdf8;
+            display: inline-block;
+            padding-bottom: 5px;
+            margin-bottom: 1.5rem;
+        }
+        /* About Section */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+        .about-content img {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #38bdf8;
+        }
+        .about-text {
+            flex: 1;
+            min-width: 250px;
+        }
+        /* Skills Section */
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .skill-tag {
+            background: #e0f2fe;
+            color: #0369a1;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        .project-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.2s;
+        }
+        .project-card:hover {
+            transform: translateY(-5px);
+        }
+        .project-img {
+            width: 100%;
+            height: 160px;
+            background: #cbd5e1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #475569;
+            font-weight: bold;
+        }
+        .project-info {
+            padding: 1.2rem;
+        }
+        .project-info h3 {
+            margin-bottom: 0.5rem;
+            color: #0f172a;
+        }
+        /* Resume & Contact */
+        .btn {
+            display: inline-block;
+            background: #0284c7;
+            color: #fff;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        .btn:hover {
+            background: #0369a1;
+        }
+        .contact-info p {
+            margin-bottom: 0.5rem;
+        }
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            background: #1e293b;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <h1>Ashish Ranjan</h1>
+        <p>B.Tech CSE (Data Science) Student | Web & Python Developer</p>
+        <nav>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#resume">Resume</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <!-- About Section -->
+        <section id="about">
+            <h2>About Me</h2>
+            <div class="about-content">
+                <img src="profile.jpg" alt="Ashish Ranjan">
+                <div class="about-text">
+                    <p>Hello! I am Ashish Ranjan, a Computer Science and Engineering (Data Science) undergraduate at Dr. Sudhir Chandra Sur Institute of Technology & Sports Complex (MAKAUT). I have hands-on experience in AI evaluation projects, data analytics, and building clean, responsive web applications using HTML, CSS, JavaScript, and Python.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills">
+            <h2>Skills</h2>
+            <div class="skills-list">
+                <span class="skill-tag">HTML5</span>
+                <span class="skill-tag">CSS3</span>
+                <span class="skill-tag">JavaScript</span>
+                <span class="skill-tag">Python</span>
+                <span class="skill-tag">SQL & DBMS</span>
+                <span class="skill-tag">Data Analytics</span>
+                <span class="skill-tag">Power BI</span>
+                <span class="skill-tag">Git & GitHub</span>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects">
+            <h2>Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-img">Delinquency Prediction Model</div>
+                    <div class="project-info">
+                        <h3>AI Delinquency Risk Analyzer</h3>
+                        <p>Built an exploratory data analysis and Logistic Regression pipeline to identify high-risk credit segments with explainable AI guardrails.</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-img">Interactive Calculator</div>
+                    <div class="project-info">
+                        <h3>Responsive Web Calculator</h3>
+                        <p>A clean, CSS Grid-based web calculator supporting standard arithmetic operations and keyboard input using vanilla JavaScript.</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-img">Product Landing Page</div>
+                    <div class="project-info">
+                        <h3>TechNova Landing Page</h3>
+                        <p>A multi-column responsive landing page designed with modern CSS Flexbox, custom color palettes, and clean section layouts.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resume Section -->
+        <section id="resume">
+            <h2>Resume</h2>
+            <p style="margin-bottom: 1rem;">Interested in working together or learning more about my background? Download a copy of my resume below.</p>
+            <a href="Ashish_Ranjan_Resume.pdf" download class="btn">Download Resume (PDF)</a>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <h2>Contact Me</h2>
+            <div class="contact-info">
+                <p><strong>Email:</strong> ashish.ranjan@example.com</p>
+                <p><strong>Phone:</strong> +91 98765 43210</p>
+                <p><strong>Location:</strong> Kolkata / Dhanbad, India</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Ashish Ranjan. All Rights Reserved. | Built for CodSoft Web Development Internship</p>
+    </footer>
+
+</body>
+</html>
